@@ -13,7 +13,8 @@ public class AuthInterceptor implements HandlerInterceptor {
         String uri = request.getRequestURI();
         String context = request.getContextPath();
         String path = uri.substring(context.length());
-        if (path.startsWith("/assets/") || path.equals("/login") || path.equals("/logout") || path.equals("/error")) {
+        if (path.startsWith("/assets/") || path.equals("/api/token")
+                || path.equals("/login") || path.equals("/logout") || path.equals("/error")) {
             return true;
         }
         if (request.getSession().getAttribute("loginUser") != null) {
